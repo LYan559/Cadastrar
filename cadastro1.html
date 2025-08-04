@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API-CEP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 class="titulo1">API-CEP</h1>
+
+    <fieldset class="borda1">
+        <legend class="titulo2">Cadastro</legend>
+        <label for="nome">Nome:</label>
+        <br>
+        <input type="text">
+        <br>
+        <label for="sobrenome">Sobrenome:</label>
+        <br>
+        <input type="text">
+        <br>
+        <label for="rg">RG:</label>
+        <br>
+        <input type="text">
+        <br>
+        <label for="datadenascimento">Data de Nascimento:</label>
+        <br>
+        <input type="Number">
+        <br>
+        <label for="estadocivil">Estado Civil:</label>
+        <br>
+        <input type="text">
+        <br>
+        <label for="cpf">CPF:</label>
+        <br>
+        <input type="text">
+        <br>
+        <label for="escolaridade">Escolaridade:</label>
+        <br>
+        <input type="text">
+        <br>
+        <label for="email">E-mail:</label>
+        <br>
+        <input type="text">
+        <br>
+        <label for="telefone">Telefone:</label>
+        <br>
+        <input type="Number">
+
+
+    </fieldset>
+        <fieldset class="borda2">
+            <legend class="titulo3">Endereço</legend>
+            <label for="cep">CEP:</label>
+            <br>
+            <input type="number" id="cep" autocomplete="off">
+            <br>
+            <label for="rua">Rua:</label>
+            <br>
+            <input type="text" id="rua" readonly>
+            <br>
+            <label for="numero">Número:</label>
+            <br>
+            <input type="text" id="numero">
+            <br>
+            <label for="bairro">Bairro</label>
+            <br>
+            <input type="text" id="bairro" readonly>
+            <br>
+            <label for="cidade">Cidade:</label>
+            <br>
+            <input type="text" id="cidade" readonly>
+            <br>
+            <label for="estado">Estado:</label>
+            <br>
+            <input type="text" id="estado" readonly>
+            <br>
+            <label for="regiao">Região:</label>
+            <br>
+            <input type="text" id="regiao" readonly>
+            <br>
+            <label for="ddd">DDD:</label>
+            <br>
+            <input type="text" id="ddd" readonly>
+            <br>
+            <button type="button" class="bot">Cadastrar</button>
+
+</body>
+
+
+
+
+
+
+
+
+<script>
+    const preencherFormulario = (endereco) => {
+        document.getElementById("rua").value = endereco.logradouro || "";
+        document.getElementById("bairro").value = endereco.bairro || "";
+        document.getElementById("cidade").value = endereco.localidade || "";
+        document.getElementById("estado").value = endereco.uf || "";
+        document.getElementById("regiao").value = endereco.regiao;
+        document.getElementById("ddd").value = endereco.ddd;
+      };
+      
+      const cepValido = (cep) => {
+        return cep.length === 8 && /^[0-9]+$/.test(cep);
+      };
+      
+      const pesquisarCep = async () => {
+        const cep = document.getElementById("cep").value.trim();
+      
+        if (!cepValido(cep)) {
+          alert("Por favor, digite um CEP válido com 8 números.");
+          limparFormulario();
+          return;
+        }
+      
+        const url = `https://viacep.com.br/ws/${cep}/json/`;
+      
+        try {
+          const response = await fetch(url);
+          const endereco = await response.json();
+      
+          if (endereco.erro) {
+            alert("CEP não encontrado.");
+            limparFormulario();
+          } else {
+            preencherFormulario(endereco);
+          }
+        } catch (error) {
+          alert("Erro ao consultar o CEP. Tente novamente mais tarde.");
+        }
+      };
+      
+      document.getElementById("cep").addEventListener("focusout", pesquisarCep);
+
+      const inputCep = document.getElementById("cep");
+
+inputCep.addEventListener("input", () => {
+
+  let valor = inputCep.value.replace(/\D/g, "");
+
+  if (valor.length > 8) {
+    valor = valor.slice(0, 8);
+  }
+
+  inputCep.value = valor;
+});
+      
+</script>
+</html>
+        
